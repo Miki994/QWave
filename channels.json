@@ -1,0 +1,416 @@
+[
+    {
+        "frequency": 482000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "RTS 1",
+        "provider": "ETV: digital television",
+        "serviceId": 1001,
+        "zapName": "RTS 1"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "RTS 2",
+        "provider": "ETV: digital television",
+        "serviceId": 1002,
+        "zapName": "RTS 2"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "PINK",
+        "provider": "",
+        "serviceId": 1003,
+        "zapName": "PINK"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "TV B92",
+        "provider": "",
+        "serviceId": 1004,
+        "zapName": "TV B92"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "PRVA",
+        "provider": "",
+        "serviceId": 1005,
+        "zapName": "PRVA"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "HAPPY",
+        "provider": "",
+        "serviceId": 1006,
+        "zapName": "HAPPY"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "RTS 3",
+        "provider": "",
+        "serviceId": 1007,
+        "zapName": "RTS 3"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "INFO",
+        "provider": "",
+        "serviceId": 1008,
+        "zapName": "INFO"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": true,
+        "isScrambled": false,
+        "name": "RADIO BG 1",
+        "provider": "",
+        "serviceId": 1041,
+        "zapName": "RADIO BG 1"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": true,
+        "isScrambled": false,
+        "name": "RADIO BG 2",
+        "provider": "",
+        "serviceId": 1042,
+        "zapName": "RADIO BG 2"
+    },
+    {
+        "frequency": 482000000,
+        "isRadio": true,
+        "isScrambled": false,
+        "name": "RADIO BG 202",
+        "provider": "",
+        "serviceId": 1043,
+        "zapName": "RADIO BG 202"
+    },
+    {
+        "frequency": 530000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Studio B",
+        "provider": "",
+        "serviceId": 2002,
+        "zapName": "Studio B"
+    },
+    {
+        "frequency": 530000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "TV KCN K",
+        "provider": "",
+        "serviceId": 2010,
+        "zapName": "TV KCN K"
+    },
+    {
+        "frequency": 530000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "UNA TV",
+        "provider": "",
+        "serviceId": 2011,
+        "zapName": "UNA TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Antena PLUS INFO",
+        "provider": "",
+        "serviceId": 3001,
+        "zapName": "Antena PLUS INFO"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena sport 1",
+        "provider": "",
+        "serviceId": 3002,
+        "zapName": "Arena sport 1"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "SUPERSTAR TV",
+        "provider": "",
+        "serviceId": 3003,
+        "zapName": "SUPERSTAR TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "SUPERSTAR 2",
+        "provider": "",
+        "serviceId": 3004,
+        "zapName": "SUPERSTAR 2"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "SUPERSTAR 3",
+        "provider": "",
+        "serviceId": 3005,
+        "zapName": "SUPERSTAR 3"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "K1",
+        "provider": "",
+        "serviceId": 3006,
+        "zapName": "K1"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Kurir TV",
+        "provider": "",
+        "serviceId": 3007,
+        "zapName": "Kurir TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Informer TV",
+        "provider": "",
+        "serviceId": 3008,
+        "zapName": "Informer TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Euronews Srbija",
+        "provider": "",
+        "serviceId": 3009,
+        "zapName": "Euronews Srbija"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Vesti",
+        "provider": "",
+        "serviceId": 3010,
+        "zapName": "Vesti"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Red TV",
+        "provider": "",
+        "serviceId": 3011,
+        "zapName": "Red TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Blic TV",
+        "provider": "",
+        "serviceId": 3012,
+        "zapName": "Blic TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Agro TV",
+        "provider": "",
+        "serviceId": 3013,
+        "zapName": "Agro TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Toxic TV",
+        "provider": "",
+        "serviceId": 3014,
+        "zapName": "Toxic TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Pink Serije",
+        "provider": "",
+        "serviceId": 3015,
+        "zapName": "Pink Serije"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Pink Movies",
+        "provider": "",
+        "serviceId": 3016,
+        "zapName": "Pink Movies"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Pink Premium",
+        "provider": "",
+        "serviceId": 3017,
+        "zapName": "Pink Premium"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Pink Comedy",
+        "provider": "",
+        "serviceId": 3018,
+        "zapName": "Pink Comedy"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Pink Western",
+        "provider": "",
+        "serviceId": 3019,
+        "zapName": "Pink Western"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Dexy TV",
+        "provider": "",
+        "serviceId": 3020,
+        "zapName": "Dexy TV"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Minimax",
+        "provider": "",
+        "serviceId": 3021,
+        "zapName": "Minimax"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena PREMIUM 1",
+        "provider": "",
+        "serviceId": 3022,
+        "zapName": "Arena PREMIUM 1"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena PREMIUM 2",
+        "provider": "",
+        "serviceId": 3023,
+        "zapName": "Arena PREMIUM 2"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena PREMIUM 3",
+        "provider": "",
+        "serviceId": 3024,
+        "zapName": "Arena PREMIUM 3"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena sport 2",
+        "provider": "",
+        "serviceId": 3025,
+        "zapName": "Arena sport 2"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena sport 3",
+        "provider": "",
+        "serviceId": 3026,
+        "zapName": "Arena sport 3"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena sport 4",
+        "provider": "",
+        "serviceId": 3027,
+        "zapName": "Arena sport 4"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena sport 5",
+        "provider": "",
+        "serviceId": 3028,
+        "zapName": "Arena sport 5"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena sport 6",
+        "provider": "",
+        "serviceId": 3029,
+        "zapName": "Arena sport 6"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena sport 7",
+        "provider": "",
+        "serviceId": 3030,
+        "zapName": "Arena sport 7"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "Arena sport 8",
+        "provider": "",
+        "serviceId": 3031,
+        "zapName": "Arena sport 8"
+    },
+    {
+        "frequency": 666000000,
+        "isRadio": false,
+        "isScrambled": false,
+        "name": "NisTV",
+        "provider": "",
+        "serviceId": 3032,
+        "zapName": "NisTV"
+    }
+]
