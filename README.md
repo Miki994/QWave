@@ -1,97 +1,198 @@
-# QWave — Modern DVB-T2 TV Player & RTL-SDR FM Radio
+<div align="center">
 
-**QWave** is a lightweight, native Linux desktop application built in **C++23** and **Qt6** for watching Digital Terrestrial Television (**DVB-T2**) and listening to **FM / RDS Radio** using USB DVB-T2 / RTL-SDR tuners (such as Astrometa / Panasonic MN88473 + R828D / RTL2832U).
+# QWave
 
-> **AI-Assisted Development Notice:**  
-> This entire project—including its C++23/Qt6 architecture, Linux DVBv5 API integration, libmpv rendering pipeline, RTL-SDR FM engine, bilingual UI system, and portable AppImage packaging—was designed, written, and optimized entirely with the assistance of **Google Gemini AI**.
+**DVB-T2 television, FM and DAB+ radio for the Linux desktop**
 
----
+C++23 · Qt 6 · libmpv · libdvbv5
 
-## Key Features
-
-### 1. DVB-T2 Television & UHF Radio
-* **Direct Linux DVBv5 API Integration:** Fast hardware tuning via `libdvbv5` (`dvb-fe` / `dvb-demux`) without external `dvbv5-zap` process overhead.
-* **High-Performance Video Engine (`libmpv`):** Hardware-friendly, low-memory (`~140–170 MB` RAM during 1080p50 HEVC playback) rendering with 4 MB kernel DVR ring-buffering, PAT/PMT/PCR filtering, and error concealment.
-* **Live Signal Telemetry:** Real-time **Signal Strength (%)** and **SNR (dB)** progress indicators with hot-plug USB disconnect protection.
-* **Channel Grouping & EPG:** Automatic grouping by MUX frequency and provider, scrambled channel detection (`🔒`), UHF Radio support (`📻`), Electronic Program Guide (**EPG**), and one-click Transport Stream recording (`.ts`).
-* **Cinema Fullscreen Mode:** Distraction-free fullscreen playback (`F`, `F11`, or `Esc` to exit).
-
-### 2. European DVB-T2 MUX Database & Deep Lock Scanner
-* **Built-in European Frequency Database (`eu_dvbt2_muxes.json`):** Preloaded regional MUX presets across European countries.
-* **Deep Lock Scanning:** Two-stage scanning using `dvbv5-scan` (`-T 6` with automatic `-T 9` deep-lock fallback) to reliably detect weak or distant multiplexes.
-
-### 3. RTL-SDR FM Radio & Spectrum Scanner
-* **High-Fidelity FM Demodulation:** Powered by `rtl_fm` (`-s 200k -r 48k -F 9 -A fast -E deemp`) piped directly into `mpv`.
-* **Interactive Spectrum & Station Management:** Fast band scanning via `rtl_power`, station presets saved in JSON, and automatic tuner handoff between DVB-T2 and RTL-SDR modes.
-
-### 4. Bilingual Interface & Portable Packaging
-* **Instant Language Switching (`Srpski / English`):** Live UI translation across the main player, channel list, settings, and dialogs via `Lang.h`.
-* **XDG-Compliant User Storage:** All user configurations, scanned TV channels, FM presets, and language preferences are stored in `~/.config/QWave/` (`channels.json`, `channels.conf`, `fm_stations.json`, `qwave_settings.json`), allowing seamless execution from a read-only **AppImage**.
+</div>
 
 ---
 
-## Tech Stack & Dependencies
+> [!IMPORTANT]
+> **AI-assisted project.** QWave's code was written with AI. **Claude by Anthropic** was used to
+> review, rewrite and extend the application: tuning and scanning, video output, the FM
+> demodulator and RDS decoder, DAB+, the programme guide, the interface, translations and this
+> document. An earlier prototype was generated with Google Gemini.
 
-* **Language & Standard:** C++23
-* **GUI Framework:** Qt6 (`Widgets`, `Svg`, `Core`, `Gui`)
-* **Media & Codecs:** `libmpv`, `FFmpeg` (`libavcodec`, `libavformat`, `libswscale`)
-* **DVB & SDR Backend:** `libdvbv5` (`v4l-utils`), `rtl-sdr` (`rtl_fm`, `rtl_power`), `ALSA` / `PipeWire`
-* **Build System:** CMake
+## Contents
 
----
+[Features](#features) · [Hardware](#hardware) · [Install](#install) · [Build](#build) ·
+[First run](#first-run) · [Usage](#usage) · [Files](#files) · [Troubleshooting](#troubleshooting) ·
+[Project layout](#project-layout) · [Third-party software](#third-party-software) · [License](#license)
 
-## Project Structure
+## Features
+
+**Television (DVB-T / T2)**
+- Direct tuning through `libdvbv5`, with GPU decoding (VA-API or NVDEC) and OpenGL output
+- Channel scan by country and multiplex, or a blind UHF / VHF scan
+- Channel list grouped by multiplex and provider
+- Scrambled channels are detected from the broadcast and marked with a lock
+- Programme guide (EPG) with Serbian Latin, Cyrillic and other DVB character sets
+- Recording to `.ts`, signal and SNR meters, fullscreen mode
+
+**FM radio (RTL-SDR)**
+- Built-in demodulator with stereo, RDS station name and radio text
+- Quick and deep band scans that reject noise and weak stations
+- Signal level in estimated dBm and S-units
+
+**DAB+ radio (RTL-SDR)**
+- Band III scan, ensemble and station list, scrolling text
+- Uses `welle-cli`, whose web server QWave restricts to `127.0.0.1`
+
+**Interface**
+- Srpski, English, Deutsch, Español, Magyar, Français, Italiano, Nederlands, Dansk
+- HiDPI-aware dark theme
+
+## Hardware
+
+| Purpose | Needed | Tested by the project |
+|---|---|---|
+| Television | A DVB-T2 adapter supported by the Linux kernel | Astrometa T2hybrid (cx231xx, MN88473, R828D) |
+| FM and DAB+ | An RTL-SDR (RTL2832U) stick | RTL-SDR with R820T tuner |
+
+The cx231xx Astrometa model cannot be used as an SDR, so FM and DAB+ need the separate RTL-SDR stick.
+
+## Install
+
+### Fedora
+
+Build tools and libraries:
+
+```bash
+sudo dnf install cmake gcc-c++ pkgconf-pkg-config \
+  qt6-qtbase-devel qt6-qtsvg mpv-devel libdvbv5-devel
+```
+
+Programs used while running:
+
+```bash
+sudo dnf install v4l-utils rtl-sdr mpv
+```
+
+DAB+ needs `welle-cli`, from [RPM Fusion](https://rpmfusion.org/Configuration):
+
+```bash
+sudo dnf install welle-io
+```
+
+### Debian / Ubuntu (not tested)
+
+```bash
+sudo apt install cmake g++ pkg-config qt6-base-dev libqt6opengl6-dev libqt6svg6 \
+  libmpv-dev libdvbv5-dev dvb-tools rtl-sdr mpv welle.io
+```
+
+Qt **6.2 or newer** is required; 6.5 or newer is recommended for zero-copy VA-API.
+
+## Build
+
+```bash
+git clone https://github.com/Miki994/qwave.git
+cd qwave
+cmake -B build
+cmake --build build -j
+./build/qwave
+```
+
+The build type defaults to `Release`. Keep `libqwave_loopback.so` in the same folder as the
+`qwave` program; DAB+ does not start without it.
+
+## First run
+
+1. **Access to devices.** If the tuner cannot be opened, add yourself to the `video` group,
+   then log out and in:
+   ```bash
+   sudo usermod -aG video "$USER"
+   ```
+2. **Firmware.** Some demodulators need firmware from `linux-firmware`. Check the kernel log:
+   ```bash
+   sudo dmesg | grep -i -E "dvb|firmware"
+   ```
+3. **RTL-SDR.** Stop the kernel from claiming the stick as a TV tuner, then reboot:
+   ```bash
+   echo "blacklist dvb_usb_rtl28xxu" | sudo tee /etc/modprobe.d/blacklist-rtlsdr.conf
+   ```
+   Skip this if you also use that stick to watch television.
+4. **Scan.** Open *Settings*, choose the tuner, country and multiplex, and start the scan.
+
+## Usage
+
+| Action | How |
+|---|---|
+| Play a channel | Click it, or select it and press Enter |
+| Show or hide the channel list | *Channels* button |
+| Fullscreen | `F` or `F11`; `Esc` leaves |
+| Programme guide | *EPG* while a channel is playing |
+| Record | *Record*; files are saved to your Videos folder |
+| Change language | *Settings* → *Interface Language* |
+
+FM and DAB+ share one stick, so opening one closes the other.
+
+**Your own multiplex list:** copy `resources/eu_dvbt2_muxes.json` to `~/.config/QWave/`, edit
+it, and press *Reload JSON*.
+
+## Files
+
+Everything is stored in `~/.config/QWave/`:
+
+| File | Contents |
+|---|---|
+| `channels.json`, `channels.conf` | TV and radio channels from scans |
+| `fm_stations.json` | FM stations |
+| `dab_stations.json` | DAB+ stations |
+| `qwave_settings.json` | Language |
+| `QWave.conf` | Tuner and guide settings |
+
+## Troubleshooting
+
+| Problem | Try |
+|---|---|
+| Picture breaks up | Check antenna and cables; SNR matters more than signal strength |
+| No GPU decoding | Run `vainfo` and check your codec (H.264 / HEVC) is listed |
+| Weak multiplex not found | Scan that multiplex alone; use a short USB extension cable |
+| Guide is empty | The broadcaster may send none; wait 15 seconds, then *Refresh* |
+| Wrong letters in the guide | Choose another *Encoding* in the guide window |
+| `usb_claim_interface` error | Blacklist the kernel driver (see *First run*) |
+| DAB+ finds nothing | Confirm your area has DAB+; try another block |
+
+## Project layout
 
 ```text
-Qwave/
-├── CMakeLists.txt          # CMake build configuration
-├── main.cpp                # Application entry point
-├── Lang.h                  # Bilingual translation engine (Serbian / English)
-├── MainWindow.h / .cpp     # Main player window, channel dock, OSD & lazy dialog loader
-├── MpvWidget.h / .cpp      # libdvbv5 tuner controller & libmpv video/audio renderer
-├── ChannelModel.h / .cpp   # Channel data structures & ~/.config/QWave persistence
-├── SettingsDialog.h / .cpp # Adapter selection, EU MUX scanner & language settings
-├── EpgDialog.h / .cpp      # Electronic Program Guide viewer
-├── FmWindow.h / .cpp       # RTL-SDR FM radio player & spectrum scanner
-├── eu_dvbt2_muxes.json     # European DVB-T2 country & multiplex frequency database
-└── qwave.svg               # Vector application icon
+qwave/
+├── CMakeLists.txt
+├── README.md
+├── resources/            multiplex list, icon
+└── src/
+    ├── main.cpp
+    ├── MainWindow        player window and channel list
+    ├── MpvWidget         tuner control and video output
+    ├── SettingsDialog    tuner, language, channel scan
+    ├── ChannelModel      channel storage
+    ├── EpgDialog         programme guide
+    ├── DvbCharset        DVB text decoding
+    ├── FmWindow, FmDsp, RdsDecoder
+    ├── DabWindow, loopback.cpp
+    ├── AboutDialog
+    └── Lang.h, Translations
 ```
 
----
+Translations live in `src/Translations.cpp`, keyed by the English text. They were produced by AI
+and corrections from native speakers are welcome.
 
-## Building from Source (Fedora / Linux)
+## Third-party software
 
-### 1. Install Build & Runtime Dependencies (Fedora)
-```bash
-sudo dnf install cmake gcc-c++ qt6-qtbase-devel qt6-qtsvg-devel \
-  mpv-libs-devel libdvbv5-devel v4l-utils rtl-sdr mpv
-```
+| Project | Used for | License |
+|---|---|---|
+| [Qt 6](https://www.qt.io/licensing) | Interface | LGPL-3.0 or GPL, or commercial |
+| [mpv / libmpv](https://github.com/mpv-player/mpv) | Playback | GPL-2.0-or-later (LGPL builds: LGPL-2.1-or-later) |
+| [FFmpeg](https://ffmpeg.org/legal.html) | Decoding, via mpv | LGPL-2.1-or-later, GPL with GPL parts |
+| [v4l-utils](https://git.linuxtv.org/v4l-utils.git) | `libdvbv5`, `dvbv5-scan` | LGPL-2.1 / GPL-2.0 |
+| [rtl-sdr](https://osmocom.org/projects/rtl-sdr/wiki) | `rtl_sdr`, `rtl_power` | GPL-2.0-or-later |
+| [welle.io](https://github.com/AlbrechtL/welle.io) | `welle-cli` | GPL-2.0-or-later |
 
-### 2. Compile the Application
-```bash
-cd ~/Qwave
-mkdir -p build && cd build
-cmake ..
-make -j\$(nproc)
-./qwave
-```
+## License
 
----
-
-## Portable AppImage Packaging
-
-QWave includes a standalone `AppDir` build pipeline using `appimagetool` that bundles Qt6, `libmpv`, `libdvbv5`, `FFmpeg`, CLI utilities (`dvbv5-scan`, `rtl_fm`, `rtl_power`), and `eu_dvbt2_muxes.json` into a single portable **`QWave-x86_64.AppImage`** executable:
-
-```bash
-chmod +x QWave-x86_64.AppImage
-./QWave-x86_64.AppImage
-```
-
-*(Note: On a fresh Linux system, ensure the `rtl-sdr` udev rules are installed if using RTL-SDR FM mode as a non-root user.)*
-
----
-
-## Author & Credits
-
-* **Author:** Miroslav Loner
-* **Development & Optimization:** Built entirely with **Google Gemini AI**
+A license for QWave has not been chosen yet. Until one is added, no permission to copy or
+redistribute the code is granted.
